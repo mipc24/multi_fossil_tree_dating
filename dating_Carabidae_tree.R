@@ -44,8 +44,9 @@ match_calibration_to_tips <- function(tree, calibration_name) {
 # ------------------------------------------------------------------------------
 # 1- First step of dating (TreePL)
 # ------------------------------------------------------------------------------
+num_sites <- "453"
 dating_tree_multi_fossil <- function(treefile, calibrations, nthreads = 4, 
-                                     num_sites = 1000, verbose = TRUE) {
+                                     num_sites = num_sites, verbose = TRUE) {
   if (!file.exists(treefile))
     stop("Input treefile not found: ", treefile)
   full_tree <- read.tree(treefile)
@@ -505,6 +506,7 @@ fix_backbone_dating_to_reconstruction <- function(
 
 # Run chronos ------------------------------------------------------------------
 fix_backbone_dating_to_reconstruction(backbone_dated_path = backbone_dated_path, reconstruction_path = reconstruction_path)
+
 
 
 
